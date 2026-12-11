@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequalities exclude dimension zero and a zero shift parameter. The gcd condition excludes shift parameter one and forces even dimension and shift parameter.",
+      "clause": "parameters",
+      "conclusion": "Every admissible pair, including all even pairs with precisely that greatest common divisor, is subject to the same positivity obligation.",
+      "definitions": "The matrix algebra consists of square complex matrices, indexed by Fin n from zero through dimension minus one. The inner matrix binder uses this domain.",
+      "dependencies": "The parameter guard uses natural-number order and Nat.gcd from Mathlib, preserving the greatest common divisor on positive integers.",
+      "hypotheses": "The Lean arrows encode the exact lower and strict upper bounds on the shift parameter and exact equality of the greatest common divisor to two.",
+      "nonvacuity": "Dimension four and shift parameter two satisfy all three constraints, so the outer hypotheses have an actual instance.",
+      "quantifiers": "The Lean outer universal quantifier ranges over every pair of natural numbers. Under the source inequalities every admissible integer pair has such a representation.",
+      "scope_and_credit": "The parameter range comes from the sentence introducing Equation Three and the gcd condition comes from Conjecture One of the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last column, the next row is zero. Off the designated row of each column the shift entry is zero, and diagonal projection discards every off-diagonal entry.",
+      "clause": "diagonal-and-shift",
+      "conclusion": "Multiplying the shift by the standard vector indexed by a column selects that column, giving the next basis vector as specified in Equation Five.",
+      "definitions": "Extracting the diagonal then forming its diagonal matrix equals the sum of diagonal entries times matrix units. The shift has entry one in the next row modulo the dimension for each column.",
+      "dependencies": "The definitions use Mathlib finite indices, Matrix.diag, Matrix.diagonal, Matrix.of, and the usual natural-number remainder.",
+      "hypotheses": "The dimension is positive by the outer bounds, so the remainder gives the intended cyclic successor for each index of the finite basis.",
+      "nonvacuity": "In the admissible dimension four the shift sends the fourth basis vector to the first and the projection retains all four diagonal coordinates.",
+      "quantifiers": "The diagonal projection is defined on every matrix and the cyclic shift is specified at every ordered pair of row and column indices.",
+      "scope_and_credit": "These are the auxiliary definitions in Equations Four and Five of the original paper and fix the direction of the cyclic shift used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both summation endpoints are inclusive. The exponent zero is excluded because the unshifted diagonal term already appears with its prescribed coefficient.",
+      "clause": "base-map",
+      "conclusion": "The sign of the original matrix term is negative, and the adjoint factor stands on the right inside each conjugation, as in Equation Three.",
+      "definitions": "The output takes the coefficient times the diagonal projection, adds the diagonal projection of each forward cyclic conjugation, and subtracts the original matrix.",
+      "dependencies": "Finite interval summation, matrix multiplication and powers, conjugate transpose, and complex scalar action are the Mathlib operations in the frozen expression.",
+      "hypotheses": "The shift parameter is positive and less than the dimension. The scalar difference is formed in the complex field and coincides with the positive integer difference.",
+      "nonvacuity": "At the first admissible pair the sum has exactly the terms with exponents one and two, and the unshifted coefficient is two.",
+      "quantifiers": "The same formula for the base map is applied to each input matrix, and its finite sum ranges over every integer index from one through the shift parameter.",
+      "scope_and_credit": "Equation Three defines the base map. It supplies the first part of the conjectured subtraction, before subtracting the further Hadamard term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinate zero is positive and the last coordinate is negative because the dimension is even. A common unit phase cancels in the outer product.",
+      "clause": "alternating-hadamard",
+      "conclusion": "The Hadamard term uses entrywise multiplication by the rank-one projector of Equation Six in the alternating direction selected by Equation Nine.",
+      "definitions": "The entries alternate between positive and negative reciprocal square roots of the dimension. The outer product has entries equal to the row coordinate times the conjugate of the column coordinate.",
+      "dependencies": "The formula uses real square root cast to the complex field, natural exponents, entrywise conjugation of the vector, matrix outer product, and Matrix.hadamard.",
+      "hypotheses": "The gcd hypothesis gives positive even dimension. Thus the normalizing square root is nonzero and the alternating entries give a unit vector.",
+      "nonvacuity": "In dimension four the unit vector has entries one half, negative one half, one half, and negative one half, yielding a nonzero rank-one projector.",
+      "quantifiers": "The vector formula applies at every zero-based coordinate and its rank-one matrix multiplies every entry of the input matrix separately.",
+      "scope_and_credit": "Equations Six through Nine specify the projector and the single alternating direction for gcd two. The two Fourier coefficients of the gcd-three question are outside this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular positive semidefinite matrices are included, including zero. The notation places the positive semidefinite condition on the whole difference of maps evaluated at the input.",
+      "clause": "positivity-at-endpoint",
+      "conclusion": "The difference of the base map and the specified multiple of the Hadamard map must have positive semidefinite output. Fact One then yields optimality.",
+      "definitions": "The source positive cone consists of matrices admitting an adjoint-times-itself factorization. Over finite complex matrices this is the usual matrix positive semidefinite predicate.",
+      "dependencies": "The Lean target uses Matrix.PosSemidef for both sides. The manuscript’s ensuing optimality uses Fact One of the introduction, with the upper bound credited to Reference Thirty One.",
+      "hypotheses": "The input is required to be positive semidefinite, and the subtracted scalar is exactly the dimension minus the shift parameter for the given pair.",
+      "nonvacuity": "Zero and the identity are valid inputs at the first admissible pair, and the quantifier includes the entire positive semidefinite cone in that dimension.",
+      "quantifiers": "Within each admissible pair the matrix quantifier ranges over every complex square matrix and the implication tests every positive semidefinite input.",
+      "scope_and_credit": "Conjecture One is the original authors’ universal assertion. Theorem Two reformulates it, and the two corollaries establish parameter families within its scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7749e39048baf3938a050bcd36afefee937b9854fa9cf7388a77f3d9497a75df",
+  "repository": "lean4human/L4H-20261211-055710-621C-PositiveMapOptimizationWhenGreatestCommonDivisorIsTwo",
+  "reviewer_operation": "site-review-OzKKt5_h7y2F9_CcQqvFKmO56-Ncm5QaAW-XpFNQaFA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the original parameter range, complex matrix domain, diagonal projection and forward cyclic shift, both terms of the subtraction, the rank-one Hadamard projector with its normalized alternating vector, and the full quantification over positive semidefinite inputs. The target is exactly the universal positivity asserted in Conjecture One. Fact One of the introduction gives the manuscript’s accompanying optimality claim conditional on positivity. The independent gcd-three threshold claims and the later general-rank-one optimization conjecture have separate source statements.",
+  "source_digest": "fc6423824de48b0936944c6b23d045d69560b0a5f92a0c38c5374604ae4b06fa",
+  "target_id": "proposition"
+}

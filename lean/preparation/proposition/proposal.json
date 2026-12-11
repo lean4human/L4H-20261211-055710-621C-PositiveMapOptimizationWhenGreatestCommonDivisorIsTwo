@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,k$ be integers with $1\\le k<n$ and $\\gcd(n,k)=2$. Work in $M_n(\\mathbb C)$ and index the standard basis $e_0,\\ldots,e_{n-1}$ from zero.",
+      "id": "parameters",
+      "lean_fragment": "∀ (n k : ℕ), 1 ≤ k → k < n → Nat.gcd n k = 2 →\n    let diagonalPart : Matrix (Fin n) (Fin n) ℂ → Matrix (Fin n) (Fin n) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\varepsilon$ be the diagonal projection, so $\\varepsilon(X)=\\operatorname{diag}(X_{00},\\ldots,X_{n-1,n-1})$, and let $Se_j=e_{(j+1)\\bmod n}$.",
+      "id": "diagonal-and-shift",
+      "lean_fragment": "let diagonalPart : Matrix (Fin n) (Fin n) ℂ → Matrix (Fin n) (Fin n) ℂ :=\n      fun X => Matrix.diagonal (Matrix.diag X)\n    let shift : Matrix (Fin n) (Fin n) ℂ :=\n      Matrix.of fun a b : Fin n => if a.val = (b.val + 1) % n then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^{k}\\varepsilon\\!\\bigl(S^i X(S^i)^*\\bigr)-X.\n$$",
+      "id": "base-map",
+      "lean_fragment": "(coefficient • diagonalPart X\n        + (∑ i ∈ Finset.Icc 1 k,\n          diagonalPart (shift ^ i * X * Matrix.conjTranspose (shift ^ i))) - X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $A^*$ is the conjugate transpose. For the unit vector $v_1$ with $(v_1)_j=(-1)^j/\\sqrt n$, define $H_{v_1}(X)=(v_1v_1^*)\\circ X$, where $\\circ$ denotes entrywise multiplication. A map is positive if it sends every positive semidefinite matrix to a positive semidefinite matrix.",
+      "id": "alternating-hadamard",
+      "lean_fragment": "let v : Fin n → ℂ := fun j => (-1 : ℂ) ^ j.val / (Real.sqrt (n : ℝ) : ℂ)\n    let coefficient : ℂ := (n : ℂ) - (k : ℂ)\n    ∀ (X : Matrix (Fin n) (Fin n) ℂ), X.PosSemidef →\n      (coefficient • diagonalPart X\n        + (∑ i ∈ Finset.Icc 1 k,\n          diagonalPart (shift ^ i * X * Matrix.conjTranspose (shift ^ i))) - X\n        - coefficient • Matrix.hadamard (Matrix.vecMulVec v (star v)) X).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair $n,k$ satisfying the stated hypotheses, the map\n\n$$\nX\\longmapsto \\tau_{n,k}(X)-(n-k)H_{v_1}(X)\n$$\n\nis positive. By the first fact of the introduction, it is then also optimal. Subtracting any nonzero completely positive linear map from it destroys positivity.",
+      "id": "positivity-at-endpoint",
+      "lean_fragment": "let coefficient : ℂ := (n : ℂ) - (k : ℂ)\n    ∀ (X : Matrix (Fin n) (Fin n) ℂ), X.PosSemidef →\n      (coefficient • diagonalPart X\n        + (∑ i ∈ Finset.Icc 1 k,\n          diagonalPart (shift ^ i * X * Matrix.conjTranspose (shift ^ i))) - X\n        - coefficient • Matrix.hadamard (Matrix.vecMulVec v (star v)) X).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d053a3afb5552ba3dd593e60730f1f1c9e7b138f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement tests positive semidefinite output for every positive semidefinite input and every admissible parameter pair. Positivity at the proposed subtraction coefficient attains the known bound and gives optimality by the first fact of the introduction.",
+      "credit": "Anindita Bera, Gniewomir Sarbicki and Dariusz Chruściński posed Conjecture One in the first arXiv version. They stated the implication for optimality and established several parameter families. The bound on the coefficient comes from their earlier paper cited as Reference Thirty One.",
+      "motivation": "The conjecture asks whether positive maps on complex matrices remain positive after subtracting the rank-one Hadamard map in the alternating sign direction scaled by the known upper bound when the two parameters have greatest common divisor two.",
+      "statement": "For every pair $n,k$ satisfying the stated hypotheses, the map\n\n$$\nX\\longmapsto \\tau_{n,k}(X)-(n-k)H_{v_1}(X)\n$$\n\nis positive. By the first fact of the introduction, it is then also optimal. Subtracting any nonzero completely positive linear map from it destroys positivity.",
+      "title": "Positivity after subtracting a Hadamard map when the greatest common divisor is two"
+    },
+    "zh": {
+      "contribution": "形式化命题对每组容许参数和每个半正定输入检验输出是否半正定。若在猜想指定的减除量处仍保持正性，就达到已知上界，并由引言中的事实一推出最优性。",
+      "credit": "阿宁迪塔·贝拉、格涅沃米尔·萨尔比茨基与达留斯·赫鲁希钦斯基在第一版预印本中提出猜想一，写明正性推出最优性的条件，并证明了若干参数族。减除量的上界见他们此前发表的论文，即参考文献三十一。",
+      "motivation": "当维数和移位参数的最大公约数为二时，作者询问沿交替符号方向减去秩一阿达马映射的最大允许倍数后，复矩阵上的映射是否仍然保持正性。",
+      "statement": "对每一组满足上述条件的 $n,k$，映射\n\n$$\nX\\longmapsto \\tau_{n,k}(X)-(n-k)H_{v_1}(X)\n$$\n\n都是正映射。由引言中的事实一，它也必然是最优的，即从中减去任一非零完全正线性映射都会破坏正性。",
+      "title": "最大公约数为二时减去 Hadamard 映射后的正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055710-621C-PositiveMapOptimizationWhenGreatestCommonDivisorIsTwo",
+  "review_scope": {
+    "boundary_cases": "The smallest admissible dimension is four with shift parameter two. Both parameters are even, the square root is nonzero, and the last standard basis vector is sent to the first by the forward cyclic shift.",
+    "correspondence": {
+      "conclusion": "The output of the specified difference of maps is positive semidefinite for every such input. The published implication in Fact One of the introduction gives optimality from that positivity.",
+      "correspondence": "The heads of the universal quantifiers, inclusive finite sum, adjoints, complex scalar difference, and entrywise product implement the formulas from the manuscript and the cited paper. The PSD convention is the finite complex-matrix form of the paper’s positive cone.",
+      "definitions": "The target uses the diagonal projection, forward cyclic shift, sum of projected conjugations, and rank-one entrywise multiplier from Equations Three through Six, with the normalized alternating vector of Equation Nine.",
+      "hypotheses": "The shift parameter is at least one and strictly below the dimension. Both are integers, their greatest common divisor is two, and the complex matrix input is positive semidefinite.",
+      "reviewer": "site-review-OzKKt5_h7y2F9_CcQqvFKmO56-Ncm5QaAW-XpFNQaFA",
+      "scope": "The proof obligation is the full conjectural positivity assertion for greatest common divisor two. The manuscript also explains the established optimality implication. The equal-modulus threshold for greatest common divisor three is a separate question.",
+      "source_statement": "The original authors pose Conjecture One on page two of the first arXiv version. It asserts positivity for every admissible pair with greatest common divisor two at the subtraction coefficient equal to the dimension minus the shift parameter."
+    },
+    "dependencies": "The target uses ordinary Mathlib definitions for finite complex matrices, conjugate transpose, finite sums, greatest common divisor, real square root, and positive semidefiniteness. The original paper supplies the optimality implication and the reference for the coefficient bound.",
+    "domains": "Natural numbers cover the admissible integer pairs, and zero-based finite indices give the rows and columns of all square complex matrices. The input ranges over the entire positive semidefinite cone in each dimension.",
+    "nonvacuity": "Dimension four with shift parameter two satisfies the parameter hypotheses. In each admissible dimension both the zero matrix and the identity matrix are valid positive semidefinite inputs.",
+    "preparer": "site-publication-d053a3afb5552ba3dd593e60730f1f1c9e7b138f",
+    "reviewer": "site-review-OzKKt5_h7y2F9_CcQqvFKmO56-Ncm5QaAW-XpFNQaFA",
+    "source_sha256": "fc6423824de48b0936944c6b23d045d69560b0a5f92a0c38c5374604ae4b06fa",
+    "target_digest": "5f03f98ab360c1df54a2a010e5a5f0a262d5716d9685866ab2acc8e8f38ffe47"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anindita Bera",
+      "Gniewomir Sarbicki",
+      "Dariusz Chruściński"
+    ],
+    "locator": "Page Two of the first arXiv version, Conjecture One and Equation Nine, together with the first fact of the introduction. The definitions of the maps are in Equations Three through Six on Pages One and Two.",
+    "path": "README.md",
+    "prior_credit": "Bera, Sarbicki and Chruściński posed the conjecture, recorded the implication for optimality, and proved positivity for several parameter families. For the upper bound on the subtraction parameter they cite their earlier paper, listed as Reference Thirty One.",
+    "revision": "d053a3afb5552ba3dd593e60730f1f1c9e7b138f",
+    "sha256": "fc6423824de48b0936944c6b23d045d69560b0a5f92a0c38c5374604ae4b06fa"
+  },
+  "source_digest": "fc6423824de48b0936944c6b23d045d69560b0a5f92a0c38c5374604ae4b06fa",
+  "sources": {
+    "README.md": {
+      "sha256": "fc6423824de48b0936944c6b23d045d69560b0a5f92a0c38c5374604ae4b06fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 1 ≤ k → k < n → Nat.gcd n k = 2 →\n    let diagonalPart : Matrix (Fin n) (Fin n) ℂ → Matrix (Fin n) (Fin n) ℂ :=\n      fun X => Matrix.diagonal (Matrix.diag X)\n    let shift : Matrix (Fin n) (Fin n) ℂ :=\n      Matrix.of fun a b : Fin n => if a.val = (b.val + 1) % n then 1 else 0\n    let v : Fin n → ℂ := fun j => (-1 : ℂ) ^ j.val / (Real.sqrt (n : ℝ) : ℂ)\n    let coefficient : ℂ := (n : ℂ) - (k : ℂ)\n    ∀ (X : Matrix (Fin n) (Fin n) ℂ), X.PosSemidef →\n      (coefficient • diagonalPart X\n        + (∑ i ∈ Finset.Icc 1 k,\n          diagonalPart (shift ^ i * X * Matrix.conjTranspose (shift ^ i))) - X\n        - coefficient • Matrix.hadamard (Matrix.vecMulVec v (star v)) X).PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "5f03f98ab360c1df54a2a010e5a5f0a262d5716d9685866ab2acc8e8f38ffe47"
+  },
+  "target_id": "proposition"
+}
