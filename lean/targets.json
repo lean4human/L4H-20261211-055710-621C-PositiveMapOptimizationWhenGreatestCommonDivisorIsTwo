@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055710-621C-PositiveMapOptimizationWhenGreatestCommonDivisorIsTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair $n,k$ satisfying the stated hypotheses, the map\n\n$$\nX\\longmapsto \\tau_{n,k}(X)-(n-k)H_{v_1}(X)\n$$\n\nis positive. By the first fact of the introduction, it is then also optimal. Subtracting any nonzero completely positive linear map from it destroys positivity.",
+          "title": "Positivity after subtracting a Hadamard map when the greatest common divisor is two",
+          "value": "The claim determines whether the upper bound on the subtraction parameter is attained in the alternating sign direction for every admissible pair with greatest common divisor two. Attainment gives an optimal positive map."
+        },
+        "zh": {
+          "statement": "对每一组满足上述条件的 $n,k$，映射\n\n$$\nX\\longmapsto \\tau_{n,k}(X)-(n-k)H_{v_1}(X)\n$$\n\n都是正映射。由引言中的事实一，它也必然是最优的，即从中减去任一非零完全正线性映射都会破坏正性。",
+          "title": "最大公约数为二时减去 Hadamard 映射后的正性",
+          "value": "本题判定最大公约数为二时，沿交替符号向量方向的减除参数上界是否对每组容许参数都能取到。若能取到，所得正映射就是最优的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anindita Bera",
+          "Gniewomir Sarbicki",
+          "Dariusz Chruściński"
+        ],
+        "locator": "Page Two of the first arXiv version, Conjecture One and Equation Nine, together with the first fact of the introduction. The definitions of the maps are in Equations Three through Six on Pages One and Two.",
+        "path": "README.md",
+        "prior_credit": "Bera, Sarbicki and Chruściński posed the conjecture, recorded the implication for optimality, and proved positivity for several parameter families. For the upper bound on the subtraction parameter they cite their earlier paper, listed as Reference Thirty One.",
+        "revision": "d053a3afb5552ba3dd593e60730f1f1c9e7b138f",
+        "sha256": "fc6423824de48b0936944c6b23d045d69560b0a5f92a0c38c5374604ae4b06fa"
+      },
+      "state": "preparing",
+      "target_digest": "5f03f98ab360c1df54a2a010e5a5f0a262d5716d9685866ab2acc8e8f38ffe47"
+    }
+  }
 }
