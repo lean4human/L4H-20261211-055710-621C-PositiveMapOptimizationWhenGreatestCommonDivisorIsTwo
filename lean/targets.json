@@ -24,6 +24,30 @@
           "value": "本题判定最大公约数为二时，沿交替符号向量方向的减除参数上界是否对每组容许参数都能取到。若能取到，所得正映射就是最优的。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest admissible dimension is four with shift parameter two. Both parameters are even, the square root is nonzero, and the last standard basis vector is sent to the first by the forward cyclic shift.",
+        "correspondence": {
+          "conclusion": "The output of the specified difference of maps is positive semidefinite for every such input. The published implication in Fact One of the introduction gives optimality from that positivity.",
+          "correspondence": "The heads of the universal quantifiers, inclusive finite sum, adjoints, complex scalar difference, and entrywise product implement the formulas from the manuscript and the cited paper. The PSD convention is the finite complex-matrix form of the paper’s positive cone.",
+          "definitions": "The target uses the diagonal projection, forward cyclic shift, sum of projected conjugations, and rank-one entrywise multiplier from Equations Three through Six, with the normalized alternating vector of Equation Nine.",
+          "hypotheses": "The shift parameter is at least one and strictly below the dimension. Both are integers, their greatest common divisor is two, and the complex matrix input is positive semidefinite.",
+          "reviewer": "site-review-OzKKt5_h7y2F9_CcQqvFKmO56-Ncm5QaAW-XpFNQaFA",
+          "scope": "The proof obligation is the full conjectural positivity assertion for greatest common divisor two. The manuscript also explains the established optimality implication. The equal-modulus threshold for greatest common divisor three is a separate question.",
+          "source_statement": "The original authors pose Conjecture One on page two of the first arXiv version. It asserts positivity for every admissible pair with greatest common divisor two at the subtraction coefficient equal to the dimension minus the shift parameter."
+        },
+        "dependencies": "The target uses ordinary Mathlib definitions for finite complex matrices, conjugate transpose, finite sums, greatest common divisor, real square root, and positive semidefiniteness. The original paper supplies the optimality implication and the reference for the coefficient bound.",
+        "domains": "Natural numbers cover the admissible integer pairs, and zero-based finite indices give the rows and columns of all square complex matrices. The input ranges over the entire positive semidefinite cone in each dimension.",
+        "evidence": {
+          "audit_sha256": "2685042922e313a9b43c64464452edb3c6b3e03d4936988f3ed02a2f996b1fc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7749e39048baf3938a050bcd36afefee937b9854fa9cf7388a77f3d9497a75df"
+        },
+        "nonvacuity": "Dimension four with shift parameter two satisfies the parameter hypotheses. In each admissible dimension both the zero matrix and the identity matrix are valid positive semidefinite inputs.",
+        "preparer": "site-publication-d053a3afb5552ba3dd593e60730f1f1c9e7b138f",
+        "reviewer": "site-review-OzKKt5_h7y2F9_CcQqvFKmO56-Ncm5QaAW-XpFNQaFA",
+        "source_sha256": "fc6423824de48b0936944c6b23d045d69560b0a5f92a0c38c5374604ae4b06fa",
+        "target_digest": "5f03f98ab360c1df54a2a010e5a5f0a262d5716d9685866ab2acc8e8f38ffe47"
+      },
       "source": {
         "authors": [
           "Anindita Bera",
@@ -36,7 +60,7 @@
         "revision": "d053a3afb5552ba3dd593e60730f1f1c9e7b138f",
         "sha256": "fc6423824de48b0936944c6b23d045d69560b0a5f92a0c38c5374604ae4b06fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f03f98ab360c1df54a2a010e5a5f0a262d5716d9685866ab2acc8e8f38ffe47"
     }
   }
